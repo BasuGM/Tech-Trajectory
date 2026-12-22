@@ -122,7 +122,7 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="kicker">AI model timeline</p>
+            <p className="kicker sage">AI model timeline</p>
             <h2 className="h-md">Dated models, plotted only where training computation is present</h2>
           </div>
           <AiModelTimeline compact />
@@ -141,9 +141,9 @@ export default function HomePage() {
 
       <section className="closing">
         <div className="wrap closing-inner">
-          <h2 className="h-lg">Compare two series on the years they share</h2>
+          <h2 className="h-md">Compare two series on the years they share</h2>
           <p className="lead">Absolute values when the units match. Indexed growth when they do not.</p>
-          <Link href="/compare/" className="btn-primary">
+          <Link href="/compare/" className="btn-secondary">
             Compare
           </Link>
         </div>

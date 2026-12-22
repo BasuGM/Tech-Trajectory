@@ -8,7 +8,7 @@ export default function MethodologyPage() {
     <div className="wrap-read page-shell">
       <header className="page-hero">
         <p className="kicker">Methodology</p>
-        <h1 className="h-lg">Coverage, formulas and sources</h1>
+        <h1 className="display">Coverage, formulas and sources</h1>
         <p className="lead">Every figure on this site is computed from TechTrajectory.json version {dataset.version}. Cutoff {dataset.cutoff}.</p>
       </header>
       <div className="note-panel">

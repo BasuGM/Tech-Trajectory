@@ -3,6 +3,7 @@
 import { scaleLinear } from "d3-scale";
 import { formatCompact, formatYear } from "@/lib/format";
 import type { CompareAnalysis } from "@/lib/compare";
+import { svgCoord } from "./scale";
 
 const COLORS = ["#E34432", "#0F66AE", "#78A271", "#E87600"];
 
@@ -91,8 +92,8 @@ export function CompareChart({
     <svg className="chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Comparison chart">
       {y.ticks(4).map((tick) => (
         <g key={tick}>
-          <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke="#E4E4E4" />
-          <text className="chart-label" x={pad.left - 8} y={y(tick) + 4} textAnchor="end">
+          <line x1={pad.left} x2={width - pad.right} y1={svgCoord(y(tick))} y2={svgCoord(y(tick))} stroke="#E4E4E4" />
+          <text className="chart-label" x={pad.left - 8} y={svgCoord(y(tick) + 4)} textAnchor="end">
             {mode === "indexed" ? `${tick.toFixed(1)}×` : formatCompact(tick)}
           </text>
         </g>
@@ -105,7 +106,7 @@ export function CompareChart({
             <path d={tracePath(years, values, x, y, years.length - 1)} fill="none" stroke="#E4E4E4" strokeWidth="2" />
             <path d={tracePath(years, values, x, y, yearIndex)} fill="none" stroke={COLORS[traceIndex % COLORS.length]} strokeWidth="2.6" />
             {last !== null && last !== undefined ? (
-              <circle cx={x(years[yearIndex])} cy={y(last)} r="4.5" fill={COLORS[traceIndex % COLORS.length]} />
+              <circle cx={svgCoord(x(years[yearIndex]))} cy={svgCoord(y(last))} r="4.5" fill={COLORS[traceIndex % COLORS.length]} />
             ) : null}
           </g>
         );

@@ -28,8 +28,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   return (
     <div className="wrap page-shell stack-lg">
       <header className="page-hero">
-        <p className="kicker">{meta.kicker}</p>
-        <h1 className="h-lg">{meta.label}</h1>
+        <p className={`kicker ${meta.kickerTone}`}>{meta.kicker}</p>
+        <h1 className="display">{meta.label}</h1>
         <p className="lead">{meta.description}</p>
       </header>
       <MetricStage adapter={lead} stageId={`category-${id}`} />

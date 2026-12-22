@@ -1,5 +1,5 @@
 import type { Point } from "@/data/schema";
-import { linePath, makeX, makeY } from "./scale";
+import { linePath, makeX, makeY, svgCoord } from "./scale";
 
 export function MiniChart({ points, scatter = false }: { points: Point[]; scatter?: boolean }) {
   const width = 320;
@@ -11,7 +11,7 @@ export function MiniChart({ points, scatter = false }: { points: Point[]; scatte
     <svg className="mini-chart-svg" viewBox={`0 0 ${width} ${height}`} width="100%" height="88" aria-hidden="true">
       {scatter
         ? points.map((point, index) => (
-            <circle key={index} cx={x(point[0])} cy={y(Math.max(point[1], 1e-9))} r="1.8" fill="#E34432" />
+            <circle key={index} cx={svgCoord(x(point[0]))} cy={svgCoord(y(Math.max(point[1], 1e-9)))} r="1.8" fill="#E34432" />
           ))
         : (
           <path d={linePath(points, x, (value) => y(Math.max(value, points.every((p) => p[1] > 0) ? 1e-9 : value)))} fill="none" stroke="#E34432" strokeWidth="2" />

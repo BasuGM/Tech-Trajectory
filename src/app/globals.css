@@ -30,10 +30,11 @@
   --radius-md: 10px;
   --radius-lg: 15px;
   --header: 88px;
-  --content: 1120px;
+  --content: 1088px;
   --read: 802px;
   --gutter: 20px;
   --section: 80px;
+  --space-section: 128px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -48,14 +49,14 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
-    --section: 104px;
+    --section: var(--space-section);
   }
 }
 
 @media (min-width: 1200px) {
   :root {
     --gutter: 48px;
-    --section: 128px;
+    --section: var(--space-section);
   }
 }
 
@@ -293,35 +294,35 @@ ol {
 
 .display {
   font-weight: 600;
-  font-size: clamp(34px, 5vw, 55px);
+  font-size: 55px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.55px;
   color: var(--ink);
 }
 
 .h-lg {
   font-weight: 600;
-  font-size: clamp(30px, 4vw, 44px);
+  font-size: 44px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.44px;
 }
 
 .h-md {
   font-weight: 600;
-  font-size: clamp(26px, 3.4vw, 38px);
+  font-size: 38px;
   line-height: 1.28;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.19px;
 }
 
 .h-sm {
   font-weight: 600;
-  font-size: clamp(22px, 2.6vw, 31px);
+  font-size: 31px;
   line-height: 1.28;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.62px;
 }
 
 .lead {
-  font-size: clamp(16px, 1.6vw, 20.5px);
+  font-size: 20.5px;
   font-weight: 475;
   line-height: 1.6;
   color: var(--muted);
@@ -347,14 +348,15 @@ ol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 64px;
   min-height: 64px;
-  padding: 12px 22px;
+  padding: 0 28px;
   border-radius: var(--radius-lg);
   background: var(--primary);
   color: var(--on-primary);
   font-size: 18.5px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.19px;
   box-shadow: 0 4px 0 var(--primary-lip);
   text-decoration: none;
   transition: transform 150ms ease, filter 150ms ease;
@@ -378,7 +380,7 @@ ol {
   align-items: center;
   justify-content: center;
   min-height: 39px;
-  padding: 9px 14px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
   font-size: 15.5px;
   font-weight: 600;
@@ -394,12 +396,17 @@ ol {
 .btn-secondary {
   background: var(--fill);
   color: var(--ink);
+  height: 39px;
 }
 
 .btn-play {
   background: var(--play);
   color: white;
   min-width: 88px;
+  min-height: 52px;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: var(--radius-lg);
 }
 
 .btn-ghost {
@@ -431,7 +438,7 @@ ol {
 }
 
 .hero {
-  padding: 48px 0 32px;
+  padding: 72px 0 64px;
 }
 
 .hero-grid {
@@ -462,26 +469,30 @@ ol {
 
 .stage-frame {
   background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-hairline);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-md);
+  padding: 24px;
   overflow: hidden;
 }
 
 .stage-head {
-  padding: 16px 18px 12px;
+  padding: 0 0 12px;
   display: grid;
   gap: 12px;
 }
 
+.stage-frame.is-compact {
+  padding: 16px;
+}
+
 .stage-frame.is-compact .stage-head {
-  padding: 12px 14px 10px;
+  padding: 0 0 10px;
 }
 
 .stage-frame.is-compact .scale-stage {
   grid-template-columns: 1fr;
   min-height: 280px;
-  padding: 16px 18px 20px;
+  padding: 8px 0 12px;
   justify-items: center;
   text-align: center;
 }
@@ -499,8 +510,10 @@ ol {
 .stage-frame.is-compact .btn-play,
 .stage-frame.is-compact .btn-secondary {
   min-height: 36px;
-  padding: 6px 10px;
+  height: 36px;
+  padding: 0 10px;
   font-size: 14px;
+  border-radius: var(--radius-sm);
 }
 
 .stage-frame.is-compact .btn-play {
@@ -575,8 +588,8 @@ ol {
 .tile.coral { background: #fde8e2; }
 
 .tile h3 {
-  font-size: 25px;
-  letter-spacing: -0.02em;
+  font-size: 31px;
+  letter-spacing: -0.62px;
 }
 
 .tile .mini-chart {
@@ -600,7 +613,7 @@ ol {
 
 .closing {
   background: var(--peach);
-  padding: 88px 0;
+  padding: 80px 0 48px;
 }
 
 .closing-inner {
@@ -615,7 +628,7 @@ ol {
   grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
   gap: 24px;
   min-height: 360px;
-  padding: 24px 28px 28px;
+  padding: 8px 0 12px;
   align-items: center;
 }
 
@@ -672,7 +685,7 @@ ol {
 .site-footer {
   background: var(--peach);
   border-top: 1px solid var(--hairline);
-  padding: 48px 0 40px;
+  padding: 80px 0 48px;
 }
 
 .footer-inner {
@@ -740,9 +753,8 @@ ol {
 
 .metric-card {
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-hairline);
   padding: 24px;
   display: grid;
   gap: 12px;
@@ -775,7 +787,7 @@ ol {
 }
 
 .page-hero {
-  padding: 48px 0 24px;
+  padding: 72px 0 32px;
   display: grid;
   gap: 12px;
   justify-items: start;
@@ -815,7 +827,7 @@ ol {
 .player-bar {
   display: grid;
   gap: 12px;
-  padding: 14px 18px 16px;
+  padding: 16px 0 0;
   border-top: 1px solid var(--hairline-soft);
   background: var(--surface);
 }
@@ -945,14 +957,14 @@ th {
 }
 
 .chart-pad {
-  padding: 20px 24px 24px;
+  padding: 8px 0 4px;
 }
 
 .compare-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 18px;
-  padding: 16px 20px 0;
+  padding: 8px 0 0;
 }
 
 .compare-legend span {
@@ -987,7 +999,7 @@ th {
 }
 
 .stage-note {
-  margin: 0 18px 16px;
+  margin: 16px 0 0;
 }
 
 .experiment-layout {
@@ -1003,9 +1015,9 @@ th {
 
 .settings-panel {
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 24px;
   display: grid;
   gap: 14px;
 }
@@ -1326,6 +1338,41 @@ th {
   }
 }
 
+@media (max-width: 767px) {
+  .display {
+    font-size: 36px;
+    letter-spacing: -0.4px;
+  }
+
+  .h-lg {
+    font-size: 32px;
+    letter-spacing: -0.32px;
+  }
+
+  .h-md {
+    font-size: 28px;
+    letter-spacing: -0.14px;
+  }
+
+  .h-sm,
+  .tile h3 {
+    font-size: 24px;
+    letter-spacing: -0.24px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .hero {
+    padding: 40px 0 32px;
+  }
+
+  .page-hero {
+    padding: 40px 0 24px;
+  }
+}
+
 @media (max-width: 800px) {
   .nav-links,
   .header-tools .search-field {
@@ -1375,7 +1422,8 @@ th {
   }
 
   .hero-actions,
-  .btn-primary {
+  .btn-primary,
+  .closing .btn-secondary {
     width: 100%;
   }
 
@@ -1384,11 +1432,15 @@ th {
   }
 
   .hero {
-    padding-top: 28px;
+    padding: 28px 0 24px;
+  }
+
+  .stage-frame {
+    padding: 16px;
   }
 
   .player-bar {
-    padding: 12px;
+    padding: 12px 0 0;
   }
 
   .site-header {

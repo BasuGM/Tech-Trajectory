@@ -5,8 +5,8 @@ export default function SimulationsPage() {
   return (
     <div className="wrap page-shell">
       <header className="page-hero">
-        <p className="kicker">Experiments</p>
-        <h1 className="h-lg">Five working experiments</h1>
+        <p className="kicker sage">Experiments</p>
+        <h1 className="display">Five working experiments</h1>
         <p className="lead">Each one uses only records already in the file.</p>
       </header>
       <div className="tile-grid tile-grid-2">

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Point } from "@/data/schema";
 import { formatCompact, formatYear } from "@/lib/format";
-import { areaPath, linePath, makeX, makeY, ticks, visiblePoints } from "./scale";
+import { areaPath, linePath, makeX, makeY, svgCoord, ticks, visiblePoints } from "./scale";
 
 const PAD = { top: 24, right: 20, bottom: 36, left: 56 };
 
@@ -43,16 +43,16 @@ export function LineChart({
     >
       {ticks(5, [points[0][0], points[points.length - 1][0]]).map((tick) => (
         <g key={`x-${tick}`}>
-          <line x1={x(tick)} x2={x(tick)} y1={PAD.top} y2={height - PAD.bottom} stroke="#E4E4E4" />
-          <text className="chart-label" x={x(tick)} y={height - 12} textAnchor="middle">
+          <line x1={svgCoord(x(tick))} x2={svgCoord(x(tick))} y1={PAD.top} y2={height - PAD.bottom} stroke="#E4E4E4" />
+          <text className="chart-label" x={svgCoord(x(tick))} y={height - 12} textAnchor="middle">
             {formatYear(tick, kind)}
           </text>
         </g>
       ))}
       {y.ticks(4).map((tick) => (
         <g key={`y-${tick}`}>
-          <line x1={PAD.left} x2={width - PAD.right} y1={y(tick)} y2={y(tick)} stroke="#E4E4E4" />
-          <text className="chart-label" x={PAD.left - 8} y={y(tick) + 4} textAnchor="end">
+          <line x1={PAD.left} x2={width - PAD.right} y1={svgCoord(y(tick))} y2={svgCoord(y(tick))} stroke="#E4E4E4" />
+          <text className="chart-label" x={PAD.left - 8} y={svgCoord(y(tick) + 4)} textAnchor="end">
             {formatCompact(tick)}
           </text>
         </g>
@@ -60,7 +60,7 @@ export function LineChart({
       {gaps.map((gap) => (
         <rect
           key={gap}
-          x={x(gap) - 3}
+          x={svgCoord(x(gap) - 3)}
           y={PAD.top}
           width={6}
           height={height - PAD.top - PAD.bottom}
@@ -73,8 +73,8 @@ export function LineChart({
       {points.map((point, pointIndex) => (
         <circle
           key={`${point[0]}-${pointIndex}`}
-          cx={x(point[0])}
-          cy={y(point[1])}
+          cx={svgCoord(x(point[0]))}
+          cy={svgCoord(y(point[1]))}
           r={pointIndex === index ? 5 : 8}
           fill={pointIndex === index ? "#E34432" : "transparent"}
           onMouseEnter={() => setHover(pointIndex)}
@@ -82,8 +82,8 @@ export function LineChart({
       ))}
       {current ? (
         <g>
-          <circle cx={x(current[0])} cy={y(current[1])} r="5.5" fill="#E34432" />
-          <text className="chart-ink" x={Math.min(width - 120, x(current[0]) + 10)} y={Math.max(18, y(current[1]) - 10)}>
+          <circle cx={svgCoord(x(current[0]))} cy={svgCoord(y(current[1]))} r="5.5" fill="#E34432" />
+          <text className="chart-ink" x={svgCoord(Math.min(width - 120, x(current[0]) + 10))} y={svgCoord(Math.max(18, y(current[1]) - 10))}>
             {formatYear(current[0], kind)} · {formatCompact(current[1])}
           </text>
         </g>

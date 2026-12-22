@@ -19,22 +19,18 @@ export class PlaybackEngine {
     this.times = options.times.slice();
     this.durationMs = options.durationMs ?? 22000;
     this.loop = options.loop ?? false;
-    const reducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = this.times[0] ?? 0;
-    const end = this.times[this.times.length - 1] ?? start;
     this.snapshot = {
-      time: reducedMotion ? end : start,
-      index: reducedMotion ? this.times.length - 1 : 0,
-      progress: reducedMotion ? 1 : 0,
+      time: start,
+      index: 0,
+      progress: 0,
       playing: false,
-      status: reducedMotion ? "complete" : "idle",
+      status: "idle",
       speed: 1,
       rangeStart: 0,
       rangeEnd: Math.max(0, this.times.length - 1),
-      userPaused: reducedMotion,
-      reducedMotion,
+      userPaused: false,
+      reducedMotion: false,
     };
   }
 
@@ -64,6 +60,15 @@ export class PlaybackEngine {
       rangeStart: start,
       rangeEnd: end,
     });
+    if (this.snapshot.reducedMotion) this.applyReducedMotionEnd();
+  }
+
+  setReducedMotion(reduced: boolean) {
+    if (!reduced) {
+      if (this.snapshot.reducedMotion) this.patch({ reducedMotion: false });
+      return;
+    }
+    this.applyReducedMotionEnd();
   }
 
   play() {
@@ -226,6 +231,20 @@ export class PlaybackEngine {
     const endTime = this.times[rangeEnd];
     const span = Math.max(endTime - startTime, 1e-9);
     return clamp((this.times[index] - startTime) / span, 0, 1);
+  }
+
+  private applyReducedMotionEnd() {
+    this.stopLoop();
+    const index = this.snapshot.rangeEnd;
+    this.patch({
+      reducedMotion: true,
+      time: this.times[index] ?? this.snapshot.time,
+      index,
+      progress: 1,
+      playing: false,
+      status: "complete",
+      userPaused: true,
+    });
   }
 
   private patch(partial: Partial<PlaybackSnapshot>) {

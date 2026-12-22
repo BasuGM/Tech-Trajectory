@@ -21,8 +21,8 @@ export function ExperimentPageClient({ slug, title, summary }: { slug: string; t
   return (
     <div className="wrap page-shell">
       <header className="page-hero">
-        <p className="kicker">Experiment</p>
-        <h1 className="h-lg">{title}</h1>
+        <p className="kicker sage">Experiment</p>
+        <h1 className="display">{title}</h1>
         <p className="lead">{summary}</p>
       </header>
       <Suspense fallback={<p className="caption">Loading experiment…</p>}>

@@ -17,8 +17,8 @@ export function ComparePageClient() {
   return (
     <div className="wrap page-shell">
       <header className="page-hero">
-        <p className="kicker">Compare</p>
-        <h1 className="h-lg">Two to four annual series</h1>
+        <p className="kicker teal">Compare</p>
+        <h1 className="display">Two to four annual series</h1>
         <p className="lead">Shared observed years only. Incompatible units switch to indexed growth or separate scales.</p>
       </header>
       <Suspense fallback={<p className="caption">Loading comparison…</p>}>

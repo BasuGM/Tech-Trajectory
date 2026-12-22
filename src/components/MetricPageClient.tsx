@@ -33,7 +33,7 @@ export function MetricPageClient({ id }: { id: string }) {
           <span>/</span>
           <span>{adapter.series.name}</span>
         </nav>
-        <h1 className="h-lg">{adapter.title}</h1>
+        <h1 className="display">{adapter.title}</h1>
         <p className="lead">{adapter.definition}</p>
         <p className="caption">
           Source: {sourceTitle(adapter.sourceId)}. {sourceAttribution(adapter.sourceId)}{" "}

@@ -39,6 +39,14 @@ export function usePlayback(times: number[], options?: { durationMs?: number; st
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timesKey, engine]);
 
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => engine.setReducedMotion(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [engine]);
+
   useEffect(() => () => engine.destroy(), [engine]);
 
   const snapshot = useSyncExternalStore(engine.subscribe, engine.getSnapshot, engine.getSnapshot);

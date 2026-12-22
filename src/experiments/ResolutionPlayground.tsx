@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { dataset } from "@/data/load";
 import { PlayerBar } from "@/components/PlayerBar";
+import { formatInteger } from "@/lib/format";
 import { sourceTitle } from "@/lib/sources";
 import { usePlayback } from "@/playback/usePlayback";
 import { AutoplayFrame } from "@/components/AutoplayFrame";
@@ -72,7 +73,7 @@ export function ResolutionPlayground({ compact = false }: { compact?: boolean })
             </div>
           </div>
           <p>
-            {panelId(playback.snapshot.index)} · {current.pixels.toLocaleString()} pixels · {sourceTitle(current.source)}
+            {panelId(playback.snapshot.index)} · {formatInteger(current.pixels)} pixels · {sourceTitle(current.source)}
           </p>
         </div>
         <PlayerBar

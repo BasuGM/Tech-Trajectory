@@ -11,6 +11,11 @@ const integer = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+export function formatInteger(value: number) {
+  if (!Number.isFinite(value)) return "—";
+  return integer.format(value);
+}
+
 export function formatNumber(value: number, digits = 2) {
   if (!Number.isFinite(value)) return "—";
   const abs = Math.abs(value);

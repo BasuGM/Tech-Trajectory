@@ -4,6 +4,7 @@ import { scaleLinear, scaleLog } from "d3-scale";
 import { useMemo, useState } from "react";
 import { dataset } from "@/data/load";
 import { PlayerBar } from "@/components/PlayerBar";
+import { svgCoord } from "@/charts/scale";
 import { dateToDecimalYear } from "@/lib/stats";
 import { formatCompact } from "@/lib/format";
 import { sourceTitle } from "@/lib/sources";
@@ -62,9 +63,9 @@ export function AiModelTimeline({ compact = false, initialQuery = "" }: { compac
               return (
                 <circle
                   key={model.model}
-                  cx={x(model.t)}
-                  cy={y(model.trainingFlop!)}
-                  r={r}
+                  cx={svgCoord(x(model.t))}
+                  cy={svgCoord(y(model.trainingFlop!))}
+                  r={svgCoord(r)}
                   fill={model.parameters ? "#E34432" : "#6B9FA0"}
                   opacity={revealed ? 0.8 : 0.12}
                   onClick={() => setPinned(model.model)}

@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import type { Point } from "@/data/schema";
 import { formatCompact } from "@/lib/format";
-import { makeX, makeY } from "./scale";
+import { makeX, makeY, svgCoord } from "./scale";
 
 const PAD = { top: 24, right: 20, bottom: 36, left: 56 };
 
@@ -28,8 +28,8 @@ export function ScatterChart({
     <svg className="chart-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Scatter plot in ${unit}`}>
       {y.ticks(4).map((tick) => (
         <g key={tick}>
-          <line x1={PAD.left} x2={width - PAD.right} y1={y(tick)} y2={y(tick)} stroke="#E4E4E4" />
-          <text className="chart-label" x={PAD.left - 8} y={y(tick) + 4} textAnchor="end">
+          <line x1={PAD.left} x2={width - PAD.right} y1={svgCoord(y(tick))} y2={svgCoord(y(tick))} stroke="#E4E4E4" />
+          <text className="chart-label" x={PAD.left - 8} y={svgCoord(y(tick) + 4)} textAnchor="end">
             {formatCompact(tick)}
           </text>
         </g>
@@ -37,8 +37,8 @@ export function ScatterChart({
       {points.map((point, pointIndex) => (
         <circle
           key={`${point[0]}-${point[1]}-${pointIndex}`}
-          cx={x(point[0])}
-          cy={y(point[1])}
+          cx={svgCoord(x(point[0]))}
+          cy={svgCoord(y(point[1]))}
           r={pointIndex === index ? 6 : 3.4}
           fill={pointIndex <= index ? "#E34432" : "#D8D7D6"}
           opacity={pointIndex <= index ? 0.9 : 0.7}

@@ -32,9 +32,13 @@ export function makeY(points: Point[], height: number, pad: { top: number; botto
   return scaleLinear().domain([y0, y1]).range([height - pad.bottom, pad.top]).nice();
 }
 
+export function svgCoord(value: number) {
+  return Number(value.toFixed(2));
+}
+
 export function linePath(points: Point[], x: (value: number) => number, y: (value: number) => number) {
   return points
-    .map((point, index) => `${index === 0 ? "M" : "L"}${x(point[0]).toFixed(2)},${y(point[1]).toFixed(2)}`)
+    .map((point, index) => `${index === 0 ? "M" : "L"}${svgCoord(x(point[0]))},${svgCoord(y(point[1]))}`)
     .join(" ");
 }
 
@@ -48,7 +52,7 @@ export function areaPath(
   const line = linePath(points, x, y);
   const last = points[points.length - 1];
   const first = points[0];
-  return `${line} L${x(last[0]).toFixed(2)},${baseline.toFixed(2)} L${x(first[0]).toFixed(2)},${baseline.toFixed(2)} Z`;
+  return `${line} L${svgCoord(x(last[0]))},${svgCoord(baseline)} L${svgCoord(x(first[0]))},${svgCoord(baseline)} Z`;
 }
 
 export function ticks(count: number, domain: [number, number]) {
