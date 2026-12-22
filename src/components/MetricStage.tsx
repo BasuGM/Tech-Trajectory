@@ -129,6 +129,7 @@ export function MetricStage({
         kind={adapter.kind}
         unit={adapter.unit}
         gaps={adapter.gaps}
+        height={compact ? 280 : 420}
       />
     );
   })();

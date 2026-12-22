@@ -33,8 +33,7 @@
   --content: 1088px;
   --read: 802px;
   --gutter: 20px;
-  --section: 80px;
-  --space-section: 128px;
+  --section: 56px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -49,14 +48,14 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
-    --section: var(--space-section);
+    --section: 80px;
   }
 }
 
 @media (min-width: 1200px) {
   :root {
     --gutter: 48px;
-    --section: var(--space-section);
+    --section: 96px;
   }
 }
 
@@ -491,10 +490,14 @@ ol {
 
 .stage-frame.is-compact .scale-stage {
   grid-template-columns: 1fr;
-  min-height: 280px;
+  min-height: 220px;
   padding: 8px 0 12px;
   justify-items: center;
   text-align: center;
+}
+
+.stage-frame.is-compact .stage-body {
+  min-height: 240px;
 }
 
 .stage-frame.is-compact .scale-copy {
@@ -504,7 +507,7 @@ ol {
 
 .stage-frame.is-compact .scale-canvas {
   order: 1;
-  min-height: 200px;
+  min-height: 168px;
 }
 
 .stage-frame.is-compact .btn-play,
@@ -1333,8 +1336,27 @@ th {
     min-height: 320px;
   }
 
+  .stage-frame.is-compact .stage-body {
+    min-height: 200px;
+  }
+
+  .stage-frame.is-compact .scale-stage {
+    min-height: 188px;
+  }
+
+  .stage-frame.is-compact .scale-canvas {
+    min-height: 148px;
+  }
+
   .player-speed {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 1199px) {
+  .closing,
+  .site-footer {
+    padding: 64px 0 40px;
   }
 }
 
@@ -1370,6 +1392,28 @@ th {
 
   .page-hero {
     padding: 40px 0 24px;
+  }
+
+  .stage-frame.is-compact {
+    padding: 12px;
+  }
+
+  .stage-frame.is-compact .stage-body {
+    min-height: 168px;
+  }
+
+  .stage-frame.is-compact .scale-stage {
+    min-height: 156px;
+    padding: 4px 0 8px;
+  }
+
+  .stage-frame.is-compact .scale-canvas {
+    min-height: 120px;
+  }
+
+  .closing,
+  .site-footer {
+    padding: 48px 0 32px;
   }
 }
 
@@ -1429,6 +1473,15 @@ th {
 
   .stage-body {
     min-height: 280px;
+  }
+
+  .stage-frame.is-compact .readout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stage-frame.is-compact .readout-value {
+    font-size: 18px;
   }
 
   .hero {
