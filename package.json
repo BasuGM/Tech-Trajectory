@@ -1,25 +1,40 @@
 {
-  "name": "tech-trajectory-scaffold",
-  "version": "0.1.0",
+  "name": "tech-trajectory",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "python3 scripts/serve-export.py",
+    "serve": "python3 scripts/serve-export.py",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:export": "node scripts/check-export.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:export"
   },
   "dependencies": {
+    "d3-array": "^3.2.5",
+    "d3-scale": "^4.0.3",
+    "next": "15.5.9",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.5.9"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-scale": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.9",
-    "@eslint/eslintrc": "^3"
+    "jsdom": "^29.1.1",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }
